@@ -372,8 +372,9 @@ function RejectDialog({ ticket, onConfirm, onCancel }) {
             The ticket will be archived.
           </p>
           <div className="space-y-1.5">
-            <label className="block text-xs text-muted-foreground font-medium">Rejection Reason *</label>
+            <label htmlFor="reject-reason" className="block text-xs text-muted-foreground font-medium">Rejection Reason *</label>
             <textarea
+              id="reject-reason"
               autoFocus
               rows={3}
               className={fieldCls}
