@@ -524,7 +524,12 @@ function CardMenu({ ticket, onAction }) {
       </button>
       {open && (
         <>
-          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+          <button
+            type="button"
+            aria-label="Close menu"
+            className="fixed inset-0 z-40"
+            onClick={() => setOpen(false)}
+          />
           <div
             role="menu"
             className="absolute right-0 top-6 z-50 w-36 bg-popover border border-border rounded-lg py-1 shadow-md"
