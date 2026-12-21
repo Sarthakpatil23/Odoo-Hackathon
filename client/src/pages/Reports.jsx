@@ -479,7 +479,15 @@ export default function Reports() {
                 <h4 className="font-medium text-xs text-muted-foreground uppercase px-2 py-1">Departments</h4>
                 <div className="space-y-1 max-h-60 overflow-y-auto">
                   <div
+                    role="button"
+                    tabIndex={0}
                     onClick={() => handleDeptToggle('All')}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleDeptToggle('All');
+                      }
+                    }}
                     className="flex items-center gap-2 px-2 py-1 hover:bg-white/5 rounded-sm transition-colors cursor-pointer"
                   >
                     <Checkbox id="dept-all" checked={selectedDepts.includes('All')} readOnly />
@@ -490,7 +498,15 @@ export default function Reports() {
                   {DEPARTMENTS.map((dept) => (
                     <div
                       key={dept}
+                      role="button"
+                      tabIndex={0}
                       onClick={() => handleDeptToggle(dept)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleDeptToggle(dept);
+                        }
+                      }}
                       className="flex items-center gap-2 px-2 py-1 hover:bg-white/5 rounded-sm transition-colors cursor-pointer"
                     >
                       <Checkbox id={`dept-${dept}`} checked={selectedDepts.includes(dept)} readOnly />
@@ -525,7 +541,15 @@ export default function Reports() {
                 <h4 className="font-medium text-xs text-muted-foreground uppercase px-2 py-1">Categories</h4>
                 <div className="space-y-1 max-h-60 overflow-y-auto">
                   <div
+                    role="button"
+                    tabIndex={0}
                     onClick={() => handleCatToggle('All')}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleCatToggle('All');
+                      }
+                    }}
                     className="flex items-center gap-2 px-2 py-1 hover:bg-white/5 rounded-sm transition-colors cursor-pointer"
                   >
                     <Checkbox id="cat-all" checked={selectedCats.includes('All')} readOnly />
@@ -536,7 +560,15 @@ export default function Reports() {
                   {CATEGORIES.map((cat) => (
                     <div
                       key={cat}
+                      role="button"
+                      tabIndex={0}
                       onClick={() => handleCatToggle(cat)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleCatToggle(cat);
+                        }
+                      }}
                       className="flex items-center gap-2 px-2 py-1 hover:bg-white/5 rounded-sm transition-colors cursor-pointer"
                     >
                       <Checkbox id={`cat-${cat}`} checked={selectedCats.includes(cat)} readOnly />
