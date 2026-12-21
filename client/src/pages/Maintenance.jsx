@@ -493,8 +493,8 @@ function RaiseDialog({ open, onClose, assets, onSubmit }) {
           />
         </div>
         <div>
-          <label className="block text-xs text-muted-foreground mb-1.5 font-medium">Priority</label>
-          <select value={priority} onChange={(e) => setPriority(e.target.value)} className={fieldCls}>
+          <label htmlFor="raise-priority" className="block text-xs text-muted-foreground mb-1.5 font-medium">Priority</label>
+          <select id="raise-priority" value={priority} onChange={(e) => setPriority(e.target.value)} className={fieldCls}>
             <option value="Low">Low</option>
             <option value="Medium">Medium</option>
             <option value="High">High</option>
