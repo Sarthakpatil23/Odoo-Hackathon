@@ -333,7 +333,6 @@ function ResolveDialog({ ticket, onConfirm, onCancel }) {
           <div className="space-y-1.5">
             <label className="block text-xs text-muted-foreground font-medium">Resolution Notes *</label>
             <textarea
-              autoFocus
               rows={3}
               className={fieldCls}
               placeholder="Describe repairs, replacement parts, or checks done…"
@@ -374,7 +373,6 @@ function RejectDialog({ ticket, onConfirm, onCancel }) {
           <div className="space-y-1.5">
             <label className="block text-xs text-muted-foreground font-medium">Rejection Reason *</label>
             <textarea
-              autoFocus
               rows={3}
               className={fieldCls}
               placeholder="Provide reason for rejecting this request…"
