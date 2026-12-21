@@ -285,8 +285,8 @@ function AssignDialog({ ticket, employees, onConfirm, onCancel }) {
             <span className="font-mono text-foreground">{ticket.asset?.tag}</span>.
           </p>
           <div className="space-y-1.5">
-            <label className="block text-xs text-muted-foreground font-medium">Technician *</label>
-            <select
+            <label htmlFor="assign-tech" className="block text-xs text-muted-foreground font-medium">Technician *</label>
+            <select id="assign-tech"
               className={fieldCls}
               value={selectedTech}
               onChange={(e) => setSelectedTech(e.target.value)}
@@ -331,8 +331,8 @@ function ResolveDialog({ ticket, onConfirm, onCancel }) {
             <span className="text-foreground">Available</span>.
           </p>
           <div className="space-y-1.5">
-            <label className="block text-xs text-muted-foreground font-medium">Resolution Notes *</label>
-            <textarea
+            <label htmlFor="resolve-notes" className="block text-xs text-muted-foreground font-medium">Resolution Notes *</label>
+            <textarea id="resolve-notes"
               autoFocus
               rows={3}
               className={fieldCls}
@@ -372,8 +372,8 @@ function RejectDialog({ ticket, onConfirm, onCancel }) {
             The ticket will be archived.
           </p>
           <div className="space-y-1.5">
-            <label className="block text-xs text-muted-foreground font-medium">Rejection Reason *</label>
-            <textarea
+            <label htmlFor="reject-reason" className="block text-xs text-muted-foreground font-medium">Rejection Reason *</label>
+            <textarea id="reject-reason"
               autoFocus
               rows={3}
               className={fieldCls}
@@ -412,9 +412,9 @@ function AssetCombobox({ assets, value, onChange, error }) {
 
   return (
     <div className="relative">
-      <label className="block text-xs text-muted-foreground mb-1.5 font-medium">Asset *</label>
+      <label htmlFor="asset-search" className="block text-xs text-muted-foreground mb-1.5 font-medium">Asset *</label>
       <div className="relative">
-        <input
+        <input id="asset-search"
           type="text"
           className={cn(fieldCls, error && 'border-danger/30')}
           placeholder={selected ? `${selected.tag} — ${selected.name}` : 'Search by tag or name…'}
@@ -483,8 +483,8 @@ function RaiseDialog({ open, onClose, assets, onSubmit }) {
         )}
         <AssetCombobox assets={assets} value={assetId} onChange={setAssetId} error={!!error && !assetId} />
         <div>
-          <label className="block text-xs text-muted-foreground mb-1.5 font-medium">Issue description *</label>
-          <textarea
+          <label htmlFor="raise-issue" className="block text-xs text-muted-foreground mb-1.5 font-medium">Issue description *</label>
+          <textarea id="raise-issue"
             rows={3}
             className={fieldCls}
             placeholder="Describe the issue or defect…"
@@ -493,8 +493,8 @@ function RaiseDialog({ open, onClose, assets, onSubmit }) {
           />
         </div>
         <div>
-          <label className="block text-xs text-muted-foreground mb-1.5 font-medium">Priority</label>
-          <select value={priority} onChange={(e) => setPriority(e.target.value)} className={fieldCls}>
+          <label htmlFor="raise-priority" className="block text-xs text-muted-foreground mb-1.5 font-medium">Priority</label>
+          <select id="raise-priority" value={priority} onChange={(e) => setPriority(e.target.value)} className={fieldCls}>
             <option value="Low">Low</option>
             <option value="Medium">Medium</option>
             <option value="High">High</option>
