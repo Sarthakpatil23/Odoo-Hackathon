@@ -669,9 +669,9 @@ export default function Bookings() {
     await handleUpdateBookingTime(bookingId, start.toISOString(), newEnd.toISOString());
   };
 
-  const handleMouseUpGlobal = () => {
+  const handleMouseUpGlobal = async () => {
     if (resizingBookingId) {
-      handleResizeEnd();
+      await handleResizeEnd();
     } else {
       handleGridMouseUp();
     }
