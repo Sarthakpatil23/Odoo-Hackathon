@@ -860,8 +860,9 @@ export default function Allocations() {
               <div className="space-y-4 border-t border-border pt-4">
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-xs font-medium text-muted-foreground">From</label>
+                    <label className="text-xs font-medium text-muted-foreground" htmlFor="transferFrom">From</label>
                     <input
+                      id="transferFrom"
                       type="text"
                       readOnly
                       value={getEmployee(getAllocationForAsset(selectedAssetId)?.holderId)?.name || ''}
