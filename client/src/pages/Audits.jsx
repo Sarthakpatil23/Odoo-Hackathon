@@ -805,7 +805,7 @@ export default function Audits() {
       <header className="px-10 py-6 border-b border-border flex items-start justify-between gap-4 flex-wrap">
         <div>
           <p className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">
-            {selectedCycle ? 'Audit' : 'Audit'}
+            Audit
           </p>
           <h1 className="text-2xl font-medium tracking-tight text-foreground">
             {selectedCycle ? selectedCycle.scope : 'Audit'}
