@@ -220,7 +220,7 @@ export default function Notifications() {
       }
       setLoading(false);
     };
-    loadData();
+    void loadData();
   }, [view, fetchNotifications, fetchActivityLogs]);
 
   // Mark all as read
