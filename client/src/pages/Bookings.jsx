@@ -199,11 +199,20 @@ function BookingBlock({ booking, onDragStart, onResizeStart }) {
       {/* Resizer drag handle at the bottom of the card */}
       {!isCancelled && status !== 'completed' && (
         <div
-          className="absolute bottom-0 left-0 right-0 h-1.5 cursor-ns-resize hover:bg-white/10 active:bg-white/20 transition-colors"
+          role="button"
+          tabIndex={0}
+          aria-label={`Resize booking for ${booking.employee?.name || 'this booking'}`}
+          className="absolute bottom-0 left-0 right-0 h-1.5 cursor-ns-resize hover:bg-white/10 active:bg-white/20 focus:outline-none focus-visible:ring-1 focus-visible:ring-white/40 transition-colors"
           onMouseDown={(e) => {
             e.stopPropagation();
             e.preventDefault();
             onResizeStart(booking.id, e);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onResizeStart(booking.id, e);
+            }
           }}
         />
       )}
