@@ -34,7 +34,15 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' })
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"
+        role="button"
+        tabIndex={0}
+        aria-label="Close modal"
         onClick={onClose}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            onClose();
+          }
+        }}
       />
 
       {/* Modal Content container */}
