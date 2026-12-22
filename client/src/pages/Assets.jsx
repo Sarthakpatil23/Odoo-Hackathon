@@ -547,10 +547,11 @@ export default function Assets() {
       ) : viewMode === 'grid' ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 animate-fade-in">
           {filteredAssets.map((asset) => (
-            <div
+            <button
+              type="button"
               key={asset.id}
               onClick={() => handleRowClick(asset)}
-              className="border border-border rounded-lg p-4 bg-card hover:bg-card-hover cursor-pointer transition-colors space-y-3"
+              className="w-full text-left border border-border rounded-lg p-4 bg-card hover:bg-card-hover cursor-pointer transition-colors space-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs text-muted-foreground">{asset.tag}</span>
@@ -566,7 +567,7 @@ export default function Assets() {
                 <span>{asset.location}</span>
                 <span>{asset.condition}</span>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       ) : (
