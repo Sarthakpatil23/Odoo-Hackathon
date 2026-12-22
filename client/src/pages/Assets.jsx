@@ -166,8 +166,9 @@ function RegisterAssetDialog({ open, onClose, categories, onSubmit }) {
         {error && <div className="text-xs text-danger border border-danger/30 rounded-md px-3 py-2">{error}</div>}
         
         <div>
-          <label className="block text-xs text-muted-foreground mb-1 font-medium">Name *</label>
+          <label htmlFor="register-asset-name" className="block text-xs text-muted-foreground mb-1 font-medium">Name *</label>
           <input
+            id="register-asset-name"
             type="text"
             required
             className={fieldCls}
@@ -178,8 +179,9 @@ function RegisterAssetDialog({ open, onClose, categories, onSubmit }) {
         </div>
 
         <div>
-          <label className="block text-xs text-muted-foreground mb-1 font-medium">Category *</label>
+          <label htmlFor="register-asset-category" className="block text-xs text-muted-foreground mb-1 font-medium">Category *</label>
           <select
+            id="register-asset-category"
             className={fieldCls}
             value={form.categoryId}
             onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
@@ -191,8 +193,9 @@ function RegisterAssetDialog({ open, onClose, categories, onSubmit }) {
         </div>
 
         <div>
-          <label className="block text-xs text-muted-foreground mb-1 font-medium">Serial Number</label>
+          <label htmlFor="register-asset-serial-number" className="block text-xs text-muted-foreground mb-1 font-medium">Serial Number</label>
           <input
+            id="register-asset-serial-number"
             type="text"
             className={fieldCls}
             placeholder="SN-123456"
@@ -203,8 +206,9 @@ function RegisterAssetDialog({ open, onClose, categories, onSubmit }) {
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="block text-xs text-muted-foreground mb-1 font-medium">Acquisition Cost ($) *</label>
+            <label htmlFor="register-asset-acquisition-cost" className="block text-xs text-muted-foreground mb-1 font-medium">Acquisition Cost ($) *</label>
             <input
+              id="register-asset-acquisition-cost"
               type="number"
               required
               className={fieldCls}
@@ -214,8 +218,9 @@ function RegisterAssetDialog({ open, onClose, categories, onSubmit }) {
             />
           </div>
           <div>
-            <label className="block text-xs text-muted-foreground mb-1 font-medium">Condition *</label>
+            <label htmlFor="register-asset-condition" className="block text-xs text-muted-foreground mb-1 font-medium">Condition *</label>
             <select
+              id="register-asset-condition"
               className={fieldCls}
               value={form.condition}
               onChange={(e) => setForm({ ...form, condition: e.target.value })}
@@ -230,8 +235,9 @@ function RegisterAssetDialog({ open, onClose, categories, onSubmit }) {
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="block text-xs text-muted-foreground mb-1 font-medium">Location *</label>
+            <label htmlFor="register-asset-location" className="block text-xs text-muted-foreground mb-1 font-medium">Location *</label>
             <input
+              id="register-asset-location"
               type="text"
               required
               className={fieldCls}
@@ -241,8 +247,9 @@ function RegisterAssetDialog({ open, onClose, categories, onSubmit }) {
             />
           </div>
           <div>
-            <label className="block text-xs text-muted-foreground mb-1 font-medium">Acquisition Date *</label>
+            <label htmlFor="register-asset-acquisition-date" className="block text-xs text-muted-foreground mb-1 font-medium">Acquisition Date *</label>
             <input
+              id="register-asset-acquisition-date"
               type="date"
               required
               className={fieldCls}
