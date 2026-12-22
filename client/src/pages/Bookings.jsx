@@ -117,8 +117,13 @@ function Dialog({ open, onClose, title, children }) {
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
-      onClick={onClose}>
+      role="button"
+      tabIndex={0}
+      onClick={onClose}
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') onClose(); }}>
       <div className="bg-popover border border-border rounded-lg p-6 w-full max-w-sm mx-4 shadow-sm"
+        role="dialog"
+        aria-modal="true"
         onClick={e => e.stopPropagation()}>
         <div className="flex items-start justify-between mb-4">
           <h2 className="text-sm font-medium text-foreground">{title}</h2>
