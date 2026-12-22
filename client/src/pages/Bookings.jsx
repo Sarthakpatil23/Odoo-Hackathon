@@ -712,7 +712,7 @@ export default function Bookings() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 flex-wrap">
         {/* Resource select */}
         <div className="flex flex-col gap-1 min-w-0 w-full sm:w-auto">
-          <label className="text-xs text-muted-foreground uppercase tracking-wide">Resource</label>
+          <label htmlFor="resource-select" className="text-xs text-muted-foreground uppercase tracking-wide">Resource</label>
           {loadingResources ? (
             <Skeleton className="h-9 w-52 rounded-md" />
           ) : (
@@ -737,7 +737,7 @@ export default function Bookings() {
 
         {/* Date navigation */}
         <div className="flex flex-col gap-1">
-          <label className="text-xs text-muted-foreground uppercase tracking-wide">Date</label>
+          <label htmlFor="date-picker" className="text-xs text-muted-foreground uppercase tracking-wide">Date</label>
           <div className="flex items-center gap-1">
             <button
               onClick={() => shiftDate(-1)}
