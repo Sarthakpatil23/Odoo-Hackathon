@@ -171,7 +171,7 @@ export default function Dashboard() {
   };
 
   useEffect(() => {
-    fetchDashboardData();
+    void fetchDashboardData();
   }, [currentRole, user]);
 
   const handleRoleChange = (role) => {
