@@ -838,6 +838,7 @@ export default function Bookings() {
                   <div
                     key={hour}
                     role="row"
+                    tabIndex={0}
                     className={cn(
                       'flex border-b border-border last:border-b-0 transition-colors group',
                       selected ? 'bg-white/[0.04]' : 'hover:bg-white/[0.02]',
