@@ -70,9 +70,19 @@ export function NotificationRow({ notification, onClick, className }) {
     }
   };
 
+  const handleRowKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleRowClick(e);
+    }
+  };
+
   return (
     <div
       onClick={handleRowClick}
+      onKeyDown={handleRowKeyDown}
+      role="button"
+      tabIndex={0}
       className={cn(
         'flex items-center justify-between py-3 px-4 hover:bg-white/[0.03] transition-colors cursor-pointer border-b border-border select-none',
         className
