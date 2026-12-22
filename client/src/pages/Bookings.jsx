@@ -816,6 +816,7 @@ export default function Bookings() {
                 isToday && 'border-border-strong'
               )}
               role="grid"
+              tabIndex={0}
               aria-label="Booking timeline"
               onMouseLeave={() => { 
                 if (isDragging) { setIsDragging(false); setPopoverOpen(true); } 
