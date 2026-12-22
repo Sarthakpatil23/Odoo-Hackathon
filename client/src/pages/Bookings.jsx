@@ -321,7 +321,7 @@ export default function Bookings() {
 
   // ── Load bookable resources ──────────────────────────────────────────────
   useEffect(() => {
-    (async () => {
+    void (async () => {
       setLoadingResources(true);
       const tokenVal = localStorage.getItem('token');
       const isMockMode = tokenVal?.startsWith('mock-token-') || !tokenVal;
@@ -397,7 +397,7 @@ export default function Bookings() {
     }
   }, [selectedResource, selectedDate, localBookings]);
 
-  useEffect(() => { fetchBookings(); }, [fetchBookings]);
+  useEffect(() => { void fetchBookings(); }, [fetchBookings]);
 
   // ── Drag handlers ────────────────────────────────────────────────────────
   const handleHourMouseDown = (hour) => {
